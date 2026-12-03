@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import findDOMNode from './utils/findDOMNode';
 import TransitionGroup from './TransitionGroup';
 
 /**
@@ -31,7 +31,7 @@ class ReplaceTransition extends React.Component {
     if (this.props[handler]) {
       const maybeNode = child.props.nodeRef
         ? undefined
-        : ReactDOM.findDOMNode(this);
+        : findDOMNode(this);
 
       this.props[handler](maybeNode);
     }

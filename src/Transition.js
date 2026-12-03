@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import findDOMNode from './utils/findDOMNode';
 
 import config from './config';
 import { timeoutsShape } from './utils/PropTypes';
@@ -224,7 +224,7 @@ class Transition extends React.Component {
         if (this.props.unmountOnExit || this.props.mountOnEnter) {
           const node = this.props.nodeRef
             ? this.props.nodeRef.current
-            : ReactDOM.findDOMNode(this);
+            : findDOMNode(this);
           // https://github.com/reactjs/react-transition-group/pull/749
           // With unmountOnExit or mountOnEnter, the enter animation should happen at the transition between `exited` and `entering`.
           // To make the animation happen,  we have to separate each rendering and avoid being processed as batched.
@@ -244,7 +244,7 @@ class Transition extends React.Component {
     const appearing = this.context ? this.context.isMounting : mounting;
     const [maybeNode, maybeAppearing] = this.props.nodeRef
       ? [appearing]
-      : [ReactDOM.findDOMNode(this), appearing];
+      : [findDOMNode(this), appearing];
 
     const timeouts = this.getTimeouts();
     const enterTimeout = appearing ? timeouts.appear : timeouts.enter;
@@ -275,7 +275,7 @@ class Transition extends React.Component {
     const timeouts = this.getTimeouts();
     const maybeNode = this.props.nodeRef
       ? undefined
-      : ReactDOM.findDOMNode(this);
+      : findDOMNode(this);
 
     // no exit animation skip right to EXITED
     if (!exit || config.disabled) {
@@ -336,7 +336,7 @@ class Transition extends React.Component {
     this.setNextCallback(handler);
     const node = this.props.nodeRef
       ? this.props.nodeRef.current
-      : ReactDOM.findDOMNode(this);
+      : findDOMNode(this);
 
     const doesNotHaveTimeoutOrListener =
       timeout == null && !this.props.addEndListener;
