@@ -1,0 +1,9 @@
+node_modules
+dist
+/CSSTransition
+/ReplaceTransition
+/SwitchTransition
+/Transition
+/TransitionGroup
+/TransitionGroupContext
+/config

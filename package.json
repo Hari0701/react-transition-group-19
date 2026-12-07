@@ -1,0 +1,79 @@
+{
+  "name": "react-transition-group-19",
+  "version": "1.0.0",
+  "description": "A drop-in replacement for react-transition-group that works with React 19 without nodeRef (fixes \"findDOMNode is not a function\")",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "CSSTransition",
+    "ReplaceTransition",
+    "SwitchTransition",
+    "Transition",
+    "TransitionGroup",
+    "TransitionGroupContext",
+    "config"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "babel src -d dist/cjs && BABEL_ENV=esm babel src -d dist/esm && node scripts/build.js",
+    "test": "npm run build && jest",
+    "prepublishOnly": "npm test"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testRegex": "-test\\.js",
+    "roots": [
+      "<rootDir>/test"
+    ],
+    "setupFiles": [
+      "./test/setup.js"
+    ],
+    "setupFilesAfterEnv": [
+      "./test/setupAfterEnv.js"
+    ]
+  },
+  "keywords": [
+    "react",
+    "react19",
+    "react-transition-group",
+    "transition",
+    "animation",
+    "css-transitions",
+    "css",
+    "CSSTransition",
+    "TransitionGroup",
+    "findDOMNode",
+    "addons"
+  ],
+  "author": "Hariharan A T",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hari0701/react-transition-group-19.git"
+  },
+  "peerDependencies": {
+    "react": ">=16.6.0",
+    "react-dom": ">=16.6.0"
+  },
+  "dependencies": {
+    "@types/react-transition-group": "^4.4.12",
+    "dom-helpers": "^5.2.1",
+    "prop-types": "^15.8.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/preset-react": "^7.29.17",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "babel-jest": "^29.7.0",
+    "babel-plugin-add-module-exports": "^1.0.4",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
