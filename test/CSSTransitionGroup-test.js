@@ -23,7 +23,7 @@ describe('CSSTransitionGroup', () => {
   }
 
   beforeEach(() => {
-    jest.resetModuleRegistry();
+    jest.resetModules();
     jest.useFakeTimers();
 
     React = require('react');
@@ -207,15 +207,16 @@ describe('CSSTransitionGroup', () => {
       }
     }
 
-    render(<Component />, container);
-    render(
-      <Component>
-        <YoloTransition key="yolo" id="yolo" />
-      </Component>,
-      container
+    const { rerender, unmount } = render(<Component />, container);
+    rerender(
+      <React.StrictMode>
+        <Component>
+          <YoloTransition key="yolo" id="yolo" />
+        </Component>
+      </React.StrictMode>
     );
 
-    ReactDOM.unmountComponentAtNode(container);
+    unmount();
 
     // Testing that no exception is thrown here, as the timeout has been cleared.
     act(() => {

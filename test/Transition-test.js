@@ -197,7 +197,10 @@ describe('Transition', () => {
     });
   });
 
-  it('should use `React.findDOMNode` when `nodeRef` is not provided', () => {
+  // React 19 has no findDOMNode to spy on
+  const itWithFindDOMNode = ReactDOM.findDOMNode ? it : it.skip;
+
+  itWithFindDOMNode('should use `React.findDOMNode` when `nodeRef` is not provided', () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
     const findDOMNodeSpy = jest.spyOn(ReactDOM, 'findDOMNode');
 
@@ -212,7 +215,7 @@ describe('Transition', () => {
     consoleSpy.mockRestore();
   });
 
-  it('should not use `React.findDOMNode` when `nodeRef` is provided', () => {
+  itWithFindDOMNode('should not use `React.findDOMNode` when `nodeRef` is provided', () => {
     const findDOMNodeSpy = jest.spyOn(ReactDOM, 'findDOMNode');
 
     const nodeRef = React.createRef();
