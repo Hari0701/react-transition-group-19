@@ -4,6 +4,13 @@ A drop-in replacement for [react-transition-group](https://github.com/reactjs/re
 
 On React 19, react-transition-group crashes with `findDOMNode is not a function` unless every transition is given a `nodeRef`. This one doesn't.
 
+## What's new
+
+Compared with `react-transition-group` 4.4.5:
+
+- Works with React 19 when `nodeRef` is not passed.
+- Types are installed with the package.
+
 ```bash
 npm install react-transition-group-19
 ```
